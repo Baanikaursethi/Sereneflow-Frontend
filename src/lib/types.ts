@@ -17,7 +17,7 @@ export interface SFUser {
   isVerified?: boolean;
 }
 
-export type Screen = "splash" | "login" | "signup" | "verify" | "forgot" | "terms" | "privacy" | "main";
+export type Screen = "splash" | "login" | "signup" | "verify" | "forgot" | "terms" | "privacy" | "cookies" | "main";
 export type NavTab = "home" | "sounds" | "mood" | "profile";
 export type SubPage = "journal" | "spaces" | "drops" | "pause" | "sounds" | "admin" | null;
 

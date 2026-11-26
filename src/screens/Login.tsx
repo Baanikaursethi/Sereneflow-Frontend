@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import { View, Text, StyleSheet, ScrollView, KeyboardAvoidingView, Platform } from "react-native";
+import { View, Text, StyleSheet, ScrollView, KeyboardAvoidingView, Platform, TouchableOpacity } from "react-native";
 import { SFLogo } from "../components/SFLogo";
-import { Input, PillButton, TextButton } from "../components/UI";
+import { Input, PillButton, TextButton, ErrorBox } from "../components/UI";
 import { login as apiLogin, setRemember } from "../lib/auth";
 import { ApiError } from "../lib/api";
 import { COLORS, FONT_SERIF, FONT_SANS_LIGHT } from "../lib/theme";
@@ -50,16 +50,35 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onSignup, onForgot, onTer
           </View>
           <Text style={styles.title}>Welcome back</Text>
           <Text style={styles.sub}>Your sanctuary awaits.</Text>
-          {!!err && (
-            <View style={styles.errBox}>
-              <Text style={styles.errText}>{err}</Text>
-            </View>
-          )}
-          <Input placeholder="Email address" autoCapitalize="none" keyboardType="email-address" value={email} onChangeText={setEmail} />
+          {!!err && <ErrorBox message={err} />}
+          <Input
+            placeholder="Email address"
+            accessibilityLabel="Email address"
+            autoCapitalize="none"
+            keyboardType="email-address"
+            value={email}
+            onChangeText={setEmail}
+          />
           <View style={{ height: 10 }} />
-          <Input placeholder="Password" secureTextEntry value={pw} onChangeText={setPw} onSubmitEditing={go} />
+          <Input
+            placeholder="Password"
+            accessibilityLabel="Password"
+            secureTextEntry
+            value={pw}
+            onChangeText={setPw}
+            onSubmitEditing={go}
+          />
           <View style={styles.row}>
-            <TextButton title={rem ? "☑ Remember me" : "☐ Remember me"} onPress={() => setRem(!rem)} />
+            <TouchableOpacity
+              onPress={() => setRem(!rem)}
+              accessibilityRole="checkbox"
+              accessibilityState={{ checked: rem }}
+              accessibilityLabel="Remember me"
+              style={styles.remRow}
+            >
+              <Text style={styles.checkboxText}>{rem ? "☑" : "☐"}</Text>
+              <Text style={styles.remLabel}>Remember me</Text>
+            </TouchableOpacity>
             <TextButton title="Forgot password?" onPress={onForgot} />
           </View>
           <PillButton title="Sign In" onPress={go} loading={loading} style={{ marginTop: 6 }} />
@@ -94,15 +113,10 @@ const styles = StyleSheet.create({
   logoWrap: { alignItems: "center", marginBottom: 12 },
   title: { fontFamily: FONT_SERIF, fontSize: 28, color: COLORS.text, textAlign: "center", letterSpacing: 1 },
   sub: { fontFamily: FONT_SANS_LIGHT, color: COLORS.textDim, textAlign: "center", fontSize: 13, marginTop: -4, marginBottom: 6 },
-  errBox: {
-    backgroundColor: "rgba(255,100,100,0.08)",
-    borderWidth: 1,
-    borderColor: "rgba(255,100,100,0.18)",
-    borderRadius: 10,
-    padding: 10,
-  },
-  errText: { fontFamily: FONT_SANS_LIGHT, fontSize: 13, color: "rgba(255,180,180,0.8)" },
   row: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 6, marginBottom: 4 },
+  remRow: { flexDirection: "row", alignItems: "center", gap: 6 },
+  checkboxText: { color: "#CFA7FF", fontSize: 15 },
+  remLabel: { fontFamily: FONT_SANS_LIGHT, fontSize: 13, color: COLORS.textDim },
   footRow: { flexDirection: "row", justifyContent: "center", marginTop: 4 },
   footText: { fontFamily: FONT_SANS_LIGHT, fontSize: 13, color: COLORS.textDim },
   legalRow: { flexDirection: "row", gap: 12, justifyContent: "center", marginTop: 4, alignItems: "center" },

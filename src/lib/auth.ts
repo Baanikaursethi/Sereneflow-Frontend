@@ -60,13 +60,20 @@ export async function login(params: { email: string; password: string }): Promis
   return user;
 }
 
-export async function logout(): Promise<void> {
+export async function logout(userEmail?: string): Promise<void> {
   try {
     await api.post("/auth/logout", undefined, true);
   } catch {
     // best-effort — proceed with local logout regardless of server result
   }
   setToken(null);
+  // Clear email-keyed local caches so they don't persist after sign-out.
+  // This prevents journal/drops data from leaking to the next user on a shared device.
+  if (userEmail) {
+    store.remove(`sf_journal_${userEmail}`);
+    store.remove(`sf_drops_${userEmail}`);
+  }
+  store.remove("sf_last_mood");
 }
 
 export async function forgotPassword(email: string): Promise<void> {

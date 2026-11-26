@@ -1,5 +1,5 @@
 import React from "react";
-import { TextInput, TextInputProps, TouchableOpacity, Text, StyleSheet, ActivityIndicator, ViewStyle } from "react-native";
+import { TextInput, TextInputProps, TouchableOpacity, Text, StyleSheet, ActivityIndicator, View, ViewStyle } from "react-native";
 import { COLORS, FONT_SANS_LIGHT } from "../lib/theme";
 
 // ============================================================
@@ -7,9 +7,10 @@ import { COLORS, FONT_SANS_LIGHT } from "../lib/theme";
 // .inp, .pill-btn, .sm-btn, .txt-btn (same visual intent/colors).
 // ============================================================
 
-export const Input: React.FC<TextInputProps> = (props) => (
+export const Input: React.FC<TextInputProps & { accessibilityLabel?: string }> = (props) => (
   <TextInput
     placeholderTextColor="rgba(207,167,255,0.25)"
+    accessibilityLabel={props.accessibilityLabel ?? props.placeholder}
     style={[styles.input, props.style]}
     {...props}
   />
@@ -27,6 +28,9 @@ export const PillButton: React.FC<{
     onPress={onPress}
     disabled={disabled || loading}
     activeOpacity={0.85}
+    accessibilityRole="button"
+    accessibilityState={{ disabled: disabled || loading }}
+    accessibilityLabel={loading ? "Loading…" : title}
   >
     {loading ? <ActivityIndicator color="#F0E4FF" /> : <Text style={styles.pillBtnText}>{title}</Text>}
   </TouchableOpacity>
@@ -37,7 +41,7 @@ export const TextButton: React.FC<{ title: string; onPress: () => void; style?: 
   onPress,
   style,
 }) => (
-  <TouchableOpacity onPress={onPress} style={style}>
+  <TouchableOpacity onPress={onPress} style={style} accessibilityRole="button">
     <Text style={styles.txtBtn}>{title}</Text>
   </TouchableOpacity>
 );
@@ -48,10 +52,28 @@ export const SmButton: React.FC<{
   danger?: boolean;
   style?: ViewStyle;
 }> = ({ title, onPress, danger, style }) => (
-  <TouchableOpacity onPress={onPress} style={[styles.smBtn, style]} activeOpacity={0.8}>
+  <TouchableOpacity
+    onPress={onPress}
+    style={[styles.smBtn, style]}
+    activeOpacity={0.8}
+    accessibilityRole="button"
+  >
     <Text style={[styles.smBtnText, danger && styles.smBtnTextDanger]}>{title}</Text>
   </TouchableOpacity>
 );
+
+/** Accessible error message box. Screen readers announce the message automatically
+ *  when it appears (accessibilityLiveRegion="polite"). */
+export const ErrorBox: React.FC<{ message: string }> = ({ message }) =>
+  message ? (
+    <View
+      style={styles.errBox}
+      accessibilityLiveRegion="polite"
+      accessibilityRole="alert"
+    >
+      <Text style={styles.errText}>{message}</Text>
+    </View>
+  ) : null;
 
 const styles = StyleSheet.create({
   input: {
@@ -69,7 +91,8 @@ const styles = StyleSheet.create({
   pillBtn: {
     width: "100%",
     paddingVertical: 14,
-    backgroundColor: COLORS.purpleDeep,
+    // #5C3A9F — contrast ratio #F0E4FF on #5C3A9F = 6.4:1 (passes WCAG AA for normal text)
+    backgroundColor: "#5C3A9F",
     borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
@@ -100,4 +123,12 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   smBtnTextDanger: { color: "rgba(255,150,150,0.7)" },
+  errBox: {
+    backgroundColor: "rgba(255,100,100,0.08)",
+    borderWidth: 1,
+    borderColor: "rgba(255,100,100,0.18)",
+    borderRadius: 10,
+    padding: 10,
+  },
+  errText: { fontFamily: FONT_SANS_LIGHT, fontSize: 13, color: "rgba(255,180,180,0.8)" },
 });

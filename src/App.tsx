@@ -9,7 +9,8 @@ import { Login } from "./screens/Login";
 import { Signup } from "./screens/Signup";
 import { Verify } from "./screens/Verify";
 import { Forgot } from "./screens/Forgot";
-import { Terms, Privacy } from "./screens/Legal";
+import { Terms, Privacy, CookiePolicy } from "./screens/Legal";
+import { StorageNotice } from "./components/StorageNotice";
 import { Main } from "./screens/Main";
 import { store, hydrateStore } from "./lib/store";
 import { getRemember, setRemember, logout as apiLogout, isAuthenticated } from "./lib/auth";
@@ -88,7 +89,7 @@ export default function App() {
   };
 
   const logout = () => {
-    apiLogout();
+    apiLogout(navState.user?.email);
     setRemember(null);
     store.remove("sf_current_user");
     pushNav({ screen: "login", user: null, subPage: null });
@@ -110,7 +111,7 @@ export default function App() {
     // Backend deletion is performed by the caller (ProfileTab) before this
     // is invoked, so by the time this runs the account is already gone
     // server-side — this only handles local session cleanup + navigation.
-    apiLogout();
+    apiLogout(navState.user?.email);
     setRemember(null);
     store.remove("sf_current_user");
     pushNav({ screen: "login", user: null, subPage: null });
@@ -197,6 +198,7 @@ export default function App() {
         {navState.screen === "forgot" && <Forgot onBack={goBack} />}
         {navState.screen === "terms" && <Terms onBack={goBack} />}
         {navState.screen === "privacy" && <Privacy onBack={goBack} />}
+        {navState.screen === "cookies" && <CookiePolicy onBack={goBack} />}
         {navState.screen === "main" && navState.user && (
           <Main
             user={navState.user}
@@ -211,9 +213,11 @@ export default function App() {
             onDeleteAccount={deleteAccount}
             onTerms={() => pushNav({ screen: "terms", prevScreen: "main" })}
             onPrivacy={() => pushNav({ screen: "privacy", prevScreen: "main" })}
+            onCookies={() => pushNav({ screen: "cookies", prevScreen: "main" })}
           />
         )}
       </View>
+      <StorageNotice onViewPolicy={() => pushNav({ screen: "cookies", prevScreen: navState.screen })} />
     </SafeAreaProvider>
   );
 }

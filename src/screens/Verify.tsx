@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { View, Text, StyleSheet, ScrollView } from "react-native";
 import { SFLogo } from "../components/SFLogo";
-import { Input, PillButton, TextButton } from "../components/UI";
+import { Input, PillButton, TextButton, ErrorBox } from "../components/UI";
 import { verifyEmail, resendVerification } from "../lib/auth";
 import { SFUser } from "../lib/types";
 import { ApiError } from "../lib/api";
@@ -58,11 +58,7 @@ export const Verify: React.FC<VerifyProps> = ({ email, onVerified, onBack }) => 
         </View>
         <Text style={styles.title}>Verify Your Email</Text>
         <Text style={styles.sub}>We sent a verification code to{"\n"}{email}</Text>
-        {!!err && (
-          <View style={styles.errBox}>
-            <Text style={styles.errText}>{err}</Text>
-          </View>
-        )}
+        <ErrorBox message={err} />
         {resent && (
           <View style={styles.okBox}>
             <Text style={styles.okText}>✓ A new code has been sent.</Text>
@@ -70,6 +66,7 @@ export const Verify: React.FC<VerifyProps> = ({ email, onVerified, onBack }) => 
         )}
         <Input
           placeholder="Enter verification code"
+          accessibilityLabel="Verification code"
           autoCapitalize="none"
           keyboardType="number-pad"
           value={code}
@@ -106,14 +103,6 @@ const styles = StyleSheet.create({
   logoWrap: { alignItems: "center", marginBottom: 8 },
   title: { fontFamily: FONT_SERIF, fontSize: 26, color: COLORS.text, textAlign: "center", letterSpacing: 1 },
   sub: { fontFamily: FONT_SANS_LIGHT, color: COLORS.textDim, textAlign: "center", fontSize: 13, marginBottom: 6, lineHeight: 19 },
-  errBox: {
-    backgroundColor: "rgba(255,100,100,0.08)",
-    borderWidth: 1,
-    borderColor: "rgba(255,100,100,0.18)",
-    borderRadius: 10,
-    padding: 10,
-  },
-  errText: { fontFamily: FONT_SANS_LIGHT, fontSize: 13, color: "rgba(255,180,180,0.8)" },
   okBox: {
     backgroundColor: "rgba(100,255,180,0.08)",
     borderWidth: 1,

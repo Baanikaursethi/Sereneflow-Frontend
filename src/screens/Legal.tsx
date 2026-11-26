@@ -98,7 +98,14 @@ export const Privacy: React.FC<{ onBack: () => void }> = ({ onBack }) => (
       <P>When you post in Spaces, you can choose to share anonymously. If you post anonymously, your name and identity are not displayed to other users. All Spaces posts pass through an automatic content check before publishing to help keep the space supportive and safe — see our Terms & Conditions for the content rules.</P>
     </Section>
     <Section h="6. Data Storage">
-      <P>Your account and app data are stored on Google Cloud infrastructure (Firebase / Cloud Run). Data is stored in the region your Cloud project is configured for. We do not store your data locally on your device beyond what is needed to keep you signed in between sessions.</P>
+      <P>Your account and app data are stored on Google Cloud infrastructure (Firebase / Cloud Run). Data is stored in the region your Cloud project is configured for.</P>
+      <P>The app also stores certain data locally on your device using device storage (localStorage on web, AsyncStorage on mobile):</P>
+      <P>• Your session token — to keep you signed in between sessions.</P>
+      <P>• Your cached user profile — to restore your session on app launch.</P>
+      <P>• Your mood check-in and journal entries — stored locally so they remain accessible offline. Journal data is also stored on our servers.</P>
+      <P>• Your Mind Drops favourites — stored locally on your device only.</P>
+      <P>• Your "Remember me" preference — if you opt in at sign-in.</P>
+      <P>This local data is cleared when you delete your account from the Profile screen. On web browsers, this data is stored in localStorage and is subject to your browser's storage policies. See our Cookie &amp; Storage Policy for more detail.</P>
     </Section>
     <Section h="7. Your Controls">
       <P>• You can edit your display name and profile picture at any time from your Profile.</P>
@@ -120,6 +127,44 @@ export const Privacy: React.FC<{ onBack: () => void }> = ({ onBack }) => (
     </Section>
     <Section h="12. Contact">
       <P>Privacy questions or requests: sereneflow27@gmail.com</P>
+    </Section>
+    <Section h="13. Cookie &amp; Storage Policy">
+      <P>See our separate Cookie &amp; Storage Policy for full details of what is stored locally on your device and how to clear it.</P>
+    </Section>
+    <Section h="14. Font Licensing">
+      <P>Serene Flow uses the Cormorant Garamond and Jost typefaces. Both are licensed under the SIL Open Font License 1.1 and are bundled within the app — no font files are requested from external servers at runtime.</P>
+    </Section>
+    <View style={{ height: 30 }} />
+  </ScrollView>
+);
+
+export const CookiePolicy: React.FC<{ onBack: () => void }> = ({ onBack }) => (
+  <ScrollView style={styles.screen} contentContainerStyle={styles.inner}>
+    <TextButton title="← Back" onPress={onBack} style={{ marginBottom: 20 }} />
+    <View style={{ alignItems: "center", marginBottom: 14 }}>
+      <SFLogo size={36} glow />
+    </View>
+    <Text style={styles.title}>Cookie &amp; Storage Policy</Text>
+    <Text style={styles.date}>Effective Date: June 2025</Text>
+
+    <Section h="1. What We Store">
+      <P>Serene Flow does not use advertising cookies or third-party tracking cookies. The app uses device storage (localStorage on web, AsyncStorage on mobile) solely to make the app function. The following items may be stored on your device:</P>
+      <P>• sf_token — your authentication token, used to keep you signed in. Cleared on sign-out or account deletion.</P>
+      <P>• sf_current_user — your cached profile (name, email, avatar URL). Cleared on sign-out or account deletion.</P>
+      <P>• sf_remember — your "Remember me" preference. Only stored if you opt in. Cleared on sign-out.</P>
+      <P>• sf_last_mood — the last mood you selected, used to restore your mood selection. No personal data beyond the mood label (e.g. "Calm").</P>
+      <P>• sf_journal_{"{your email}"} — your journal entries, cached locally for offline access. Cleared on account deletion.</P>
+      <P>• sf_drops_{"{your email}"} — your saved Mind Drops favourites. Cleared on account deletion.</P>
+    </Section>
+    <Section h="2. No Advertising or Analytics Cookies">
+      <P>Serene Flow contains no advertising, analytics, marketing, or cross-site tracking scripts. No data is shared with advertising platforms or analytics providers.</P>
+    </Section>
+    <Section h="3. How to Clear Stored Data">
+      <P>• On mobile: uninstall the app to clear all locally stored data. You can also delete your account from the Profile screen, which clears server-side data and locally cached data.</P>
+      <P>• On web browsers: clear your browser's localStorage for sereneflow.in in your browser settings (usually under Privacy or Developer Tools → Application → Local Storage).</P>
+    </Section>
+    <Section h="4. Contact">
+      <P>Questions about storage or data: sereneflow27@gmail.com</P>
     </Section>
     <View style={{ height: 30 }} />
   </ScrollView>

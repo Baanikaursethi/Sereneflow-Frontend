@@ -322,7 +322,7 @@ export const SpacesPage: React.FC<{ user: SFUser; onBack: () => void }> = ({ use
                   <View style={styles.sAuthorRow}>
                     <View style={styles.sAuthorAv}>
                       {p.authorAvatar ? (
-                        <Image source={{ uri: p.authorAvatar }} style={styles.sAuthorImage} />
+                        <Image source={{ uri: p.authorAvatar }} style={styles.sAuthorImage} accessibilityLabel={`${p.authorName || "User"}'s profile photo`} />
                       ) : (
                         <Text style={styles.sAuthorAvText}>{(p.authorName || "?")[0]?.toUpperCase()}</Text>
                       )}
@@ -444,7 +444,7 @@ export const SpacesPage: React.FC<{ user: SFUser; onBack: () => void }> = ({ use
                         <View style={styles.sAuthorRow}>
                           <View style={styles.sAuthorAv}>
                             {r.authorAvatar ? (
-                              <Image source={{ uri: r.authorAvatar }} style={styles.sAuthorImage} />
+                              <Image source={{ uri: r.authorAvatar }} style={styles.sAuthorImage} accessibilityLabel={`${r.authorName || "User"}'s profile photo`} />
                             ) : (
                               <Text style={styles.sAuthorAvText}>{(r.authorName || "?")[0]?.toUpperCase()}</Text>
                             )}

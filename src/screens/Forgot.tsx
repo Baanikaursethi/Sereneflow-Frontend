@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { View, Text, StyleSheet, ScrollView } from "react-native";
 import { SFLogo } from "../components/SFLogo";
-import { Input, PillButton, TextButton } from "../components/UI";
+import { Input, PillButton, TextButton, ErrorBox } from "../components/UI";
 import { forgotPassword, resetPassword } from "../lib/auth";
 import { ApiError } from "../lib/api";
 import { COLORS, FONT_SERIF, FONT_SANS_LIGHT } from "../lib/theme";
@@ -12,7 +12,6 @@ export const Forgot: React.FC<{ onBack: () => void }> = ({ onBack }) => {
   const [err, setErr] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Step 2 — enter the six-digit reset code from the email + a new password.
   const [code, setCode] = useState("");
   const [newPw, setNewPw] = useState("");
   const [confPw, setConfPw] = useState("");
@@ -82,28 +81,20 @@ export const Forgot: React.FC<{ onBack: () => void }> = ({ onBack }) => {
               <Text style={styles.okText}>✓ Reset email sent. Please check your inbox.</Text>
             </View>
             <Text style={styles.sub}>Enter the 6-digit reset code from the email and choose a new password.</Text>
-            {!!resetErr && (
-              <View style={styles.errBox}>
-                <Text style={styles.errText}>{resetErr}</Text>
-              </View>
-            )}
-            <Input placeholder="6-digit reset code" autoCapitalize="none" value={code} onChangeText={setCode} />
+            <ErrorBox message={resetErr} />
+            <Input placeholder="6-digit reset code" accessibilityLabel="6-digit reset code" autoCapitalize="none" value={code} onChangeText={setCode} />
             <View style={{ height: 10 }} />
-            <Input placeholder="New password" secureTextEntry value={newPw} onChangeText={setNewPw} />
+            <Input placeholder="New password" accessibilityLabel="New password" secureTextEntry value={newPw} onChangeText={setNewPw} />
             <View style={{ height: 10 }} />
-            <Input placeholder="Confirm new password" secureTextEntry value={confPw} onChangeText={setConfPw} />
+            <Input placeholder="Confirm new password" accessibilityLabel="Confirm new password" secureTextEntry value={confPw} onChangeText={setConfPw} />
             <PillButton title="Reset Password" onPress={submitReset} loading={resetting} style={{ marginTop: 6 }} />
             <TextButton title="← Back" onPress={onBack} style={{ alignSelf: "center", marginTop: 12 }} />
           </>
         ) : (
           <>
             <Text style={styles.sub}>Enter your email to receive a reset code.</Text>
-            {!!err && (
-              <View style={styles.errBox}>
-                <Text style={styles.errText}>{err}</Text>
-              </View>
-            )}
-            <Input placeholder="Email address" autoCapitalize="none" keyboardType="email-address" value={email} onChangeText={setEmail} />
+            <ErrorBox message={err} />
+            <Input placeholder="Email address" accessibilityLabel="Email address" autoCapitalize="none" keyboardType="email-address" value={email} onChangeText={setEmail} />
             <PillButton title="Send Reset Code" onPress={go} loading={loading} style={{ marginTop: 6 }} />
             <TextButton title="← Back" onPress={onBack} style={{ alignSelf: "center", marginTop: 12 }} />
           </>
@@ -129,14 +120,6 @@ const styles = StyleSheet.create({
   logoWrap: { alignItems: "center", marginBottom: 8 },
   title: { fontFamily: FONT_SERIF, fontSize: 26, color: COLORS.text, textAlign: "center", letterSpacing: 1 },
   sub: { fontFamily: FONT_SANS_LIGHT, color: COLORS.textDim, textAlign: "center", fontSize: 13, marginBottom: 6 },
-  errBox: {
-    backgroundColor: "rgba(255,100,100,0.08)",
-    borderWidth: 1,
-    borderColor: "rgba(255,100,100,0.18)",
-    borderRadius: 10,
-    padding: 10,
-  },
-  errText: { fontFamily: FONT_SANS_LIGHT, fontSize: 13, color: "rgba(255,180,180,0.8)" },
   okBox: {
     backgroundColor: "rgba(100,255,180,0.08)",
     borderWidth: 1,

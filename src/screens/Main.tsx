@@ -28,6 +28,7 @@ interface MainProps {
   onDeleteAccount: () => void;
   onTerms: () => void;
   onPrivacy: () => void;
+  onCookies: () => void;
 }
 
 const NAV: { id: NavTab; icon: string; label: string }[] = [
@@ -50,6 +51,7 @@ export const Main: React.FC<MainProps> = ({
   onDeleteAccount,
   onTerms,
   onPrivacy,
+  onCookies,
 }) => {
   const [soundPlaying, setSoundPlaying] = useState<SoundId | null>(null);
   const [soundVol, setSoundVol] = useState(0.65);
@@ -165,6 +167,7 @@ export const Main: React.FC<MainProps> = ({
                 onDeleteAccount={onDeleteAccount}
                 onTerms={onTerms}
                 onPrivacy={onPrivacy}
+                onCookies={onCookies}
                 onOpenAdmin={() => openSubPage("admin")}
               />
             )}

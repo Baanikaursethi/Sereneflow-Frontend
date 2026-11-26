@@ -17,6 +17,7 @@ interface ProfileTabProps {
   onDeleteAccount: () => void;
   onTerms: () => void;
   onPrivacy: () => void;
+  onCookies: () => void;
   onOpenAdmin: () => void;
 }
 
@@ -27,6 +28,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
   onDeleteAccount,
   onTerms,
   onPrivacy,
+  onCookies,
   onOpenAdmin,
 }) => {
   const [name, setName] = useState(user.name);
@@ -141,7 +143,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
           {avUploading ? (
             <ActivityIndicator color="#F0E4FF" />
           ) : user.avatar ? (
-            <Image source={{ uri: user.avatar }} style={styles.avImg} />
+            <Image source={{ uri: user.avatar }} style={styles.avImg} accessibilityLabel="Your profile photo" />
           ) : (
             <Text style={{ fontSize: 32 }}>👤</Text>
           )}
@@ -179,9 +181,10 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
 
       <View style={styles.section}>
         <Text style={styles.label}>Legal</Text>
-        <View style={{ flexDirection: "row", gap: 10 }}>
+        <View style={{ flexDirection: "row", gap: 10, flexWrap: "wrap" }}>
           <SmButton title="Terms" onPress={onTerms} />
           <SmButton title="Privacy" onPress={onPrivacy} />
+          <SmButton title="Cookie & Storage" onPress={onCookies} />
         </View>
       </View>
 

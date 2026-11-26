@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { View, Text, StyleSheet, ScrollView, KeyboardAvoidingView, Platform, TouchableOpacity } from "react-native";
 import { SFLogo } from "../components/SFLogo";
-import { Input, PillButton, TextButton } from "../components/UI";
+import { Input, PillButton, TextButton, ErrorBox } from "../components/UI";
 import { signup as apiSignup } from "../lib/auth";
 import { ApiError } from "../lib/api";
 import { COLORS, FONT_SERIF, FONT_SANS_LIGHT } from "../lib/theme";
@@ -61,19 +61,21 @@ export const Signup: React.FC<SignupProps> = ({ onSignup, onLogin, onTerms, onPr
           </View>
           <Text style={styles.title}>Begin your journey</Text>
           <Text style={styles.sub}>Create your private sanctuary.</Text>
-          {!!err && (
-            <View style={styles.errBox}>
-              <Text style={styles.errText}>{err}</Text>
-            </View>
-          )}
-          <Input placeholder="Your name" value={name} onChangeText={setName} />
+          {!!err && <ErrorBox message={err} />}
+          <Input placeholder="Your name" accessibilityLabel="Your name" value={name} onChangeText={setName} />
           <View style={{ height: 10 }} />
-          <Input placeholder="Email address" autoCapitalize="none" keyboardType="email-address" value={email} onChangeText={setEmail} />
+          <Input placeholder="Email address" accessibilityLabel="Email address" autoCapitalize="none" keyboardType="email-address" value={email} onChangeText={setEmail} />
           <View style={{ height: 10 }} />
-          <Input placeholder="Password" secureTextEntry value={pw} onChangeText={setPw} />
+          <Input placeholder="Password" accessibilityLabel="Password" secureTextEntry value={pw} onChangeText={setPw} />
           <View style={{ height: 10 }} />
-          <Input placeholder="Confirm password" secureTextEntry value={conf} onChangeText={setConf} />
-          <TouchableOpacity style={styles.agreeRow} onPress={() => setAgreed(!agreed)}>
+          <Input placeholder="Confirm password" accessibilityLabel="Confirm password" secureTextEntry value={conf} onChangeText={setConf} />
+          <TouchableOpacity
+            style={styles.agreeRow}
+            onPress={() => setAgreed(!agreed)}
+            accessibilityRole="checkbox"
+            accessibilityState={{ checked: agreed }}
+            accessibilityLabel="I agree to the Terms and Privacy Policy"
+          >
             <Text style={styles.checkbox}>{agreed ? "☑" : "☐"}</Text>
             <Text style={styles.agreeText}>
               I agree to the{" "}
@@ -113,14 +115,6 @@ const styles = StyleSheet.create({
   logoWrap: { alignItems: "center", marginBottom: 12 },
   title: { fontFamily: FONT_SERIF, fontSize: 26, color: COLORS.text, textAlign: "center", letterSpacing: 1 },
   sub: { fontFamily: FONT_SANS_LIGHT, color: COLORS.textDim, textAlign: "center", fontSize: 13, marginTop: -4, marginBottom: 6 },
-  errBox: {
-    backgroundColor: "rgba(255,100,100,0.08)",
-    borderWidth: 1,
-    borderColor: "rgba(255,100,100,0.18)",
-    borderRadius: 10,
-    padding: 10,
-  },
-  errText: { fontFamily: FONT_SANS_LIGHT, fontSize: 13, color: "rgba(255,180,180,0.8)" },
   agreeRow: { flexDirection: "row", alignItems: "flex-start", gap: 10, marginTop: 4 },
   checkbox: { color: "#CFA7FF", fontSize: 15, marginTop: 1 },
   agreeText: { fontFamily: FONT_SANS_LIGHT, fontSize: 13, color: COLORS.textDim, lineHeight: 20, flex: 1 },
