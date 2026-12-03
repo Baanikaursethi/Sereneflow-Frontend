@@ -97,14 +97,20 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
       // several MB; storing the raw base64 in Firestore can exceed its limit.
       const manipulated = await ImageManipulator.manipulateAsync(
         asset.uri,
-        [{ resize: { width: 640 } }],
-        { compress: 0.65, format: ImageManipulator.SaveFormat.JPEG, base64: true },
+        [{ resize: { width: 300 } }],
+        { compress: 0.6, format: ImageManipulator.SaveFormat.JPEG, base64: true },
       );
       if (!manipulated.base64) {
         setAvError("Unable to process photo. Try a different image.");
         return;
       }
+      // Ensure the base64 avatar doesn't exceed ~200KB to stay within
+      // Firestore's 1MB document limit (Firebase Storage not yet configured).
       const dataUri = `data:image/jpeg;base64,${manipulated.base64}`;
+      if (dataUri.length > 200000) {
+        setAvError("Image is too large after compression. Please choose a smaller photo.");
+        return;
+      }
       setAvUploading(true);
       const updated = await updateMyAvatar(dataUri, user);
       setUser(updated);

@@ -202,7 +202,13 @@ export default function App() {
         {navState.screen === "main" && navState.user && (
           <Main
             user={navState.user}
-            setUser={(u) => setNavState((prev) => ({ ...prev, user: u }))}
+            setUser={(u) => {
+              // Persist the updated user (name, avatar, etc.) to local storage
+              // so it survives app restarts and browser refreshes. Without this,
+              // sf_current_user in AsyncStorage retains the stale profile.
+              store.set("sf_current_user", u);
+              setNavState((prev) => ({ ...prev, user: u }));
+            }}
             navTab={navState.navTab}
             subPage={navState.subPage}
             pauseModeId={navState.pauseModeId}
