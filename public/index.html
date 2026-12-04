@@ -9,17 +9,18 @@
          PRIMARY SEO
          ============================================================ -->
     <title>Serene Flow — Mindfulness, Mood Tracking &amp; Calming Sounds</title>
-    <meta name="description" content="Serene Flow is a free mindfulness app for mood tracking, guided breathing, ambient calming sounds, private journaling, and community support. Available on Android and the web." />
-    <meta name="keywords" content="mindfulness app, mood tracker, calming sounds, guided breathing, anxiety relief, mental wellness, meditation, ambient music, serene flow" />
+    <meta name="description" content="Serene Flow is a free mindfulness app for mood tracking, guided breathing, ambient calming sounds, private journaling, and community support. Available on Android and the web at sereneflow.in." />
+    <meta name="keywords" content="Serene Flow, Serene Flow app, sereneflow.in, Serene Flow official website, mindfulness app, mood tracker, calming sounds, guided breathing, anxiety relief, mental wellness, meditation, ambient music" />
     <meta name="author" content="Serene Flow" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="theme-color" content="#2D1B4E" />
 
-    <!-- Canonical URL — sereneflow.in is the primary domain -->
+    <!-- Canonical — sereneflow.in is the primary domain.
+         sereneflow-prod-bb1c6.web.app also points here via canonical. -->
     <link rel="canonical" href="https://sereneflow.in/" />
 
     <!-- ============================================================
-         OPEN GRAPH (Facebook, WhatsApp, LinkedIn, iMessage)
+         OPEN GRAPH
          ============================================================ -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Serene Flow" />
@@ -29,7 +30,7 @@
     <meta property="og:image" content="https://sereneflow.in/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Serene Flow app — mindfulness and mood tracking" />
+    <meta property="og:image:alt" content="Serene Flow — mindfulness and mood tracking app" />
     <meta property="og:locale" content="en_US" />
 
     <!-- ============================================================
@@ -48,21 +49,84 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon.ico" />
 
     <!-- ============================================================
-         STRUCTURED DATA — WebApplication (AEO / rich results)
+         STRUCTURED DATA 1 — WebSite
+         Tells Google the official website for the "Serene Flow" brand.
+         Required for brand SERP sitelinks and name disambiguation.
+         alternateName covers branded search variants.
+         ============================================================ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Serene Flow",
+      "alternateName": ["sereneflow.in", "Serene Flow app", "Serene Flow official website"],
+      "url": "https://sereneflow.in",
+      "description": "Serene Flow is a free mindfulness app for mood tracking, guided breathing, ambient calming sounds, private journaling, and community support.",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://sereneflow.in/#organization"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://sereneflow.in/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- ============================================================
+         STRUCTURED DATA 2 — Organization
+         Establishes Serene Flow as a named entity with a stable @id.
+         sameAs would list verified social profiles once created.
+         ============================================================ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://sereneflow.in/#organization",
+      "name": "Serene Flow",
+      "alternateName": ["Serene Flow app", "sereneflow.in"],
+      "url": "https://sereneflow.in",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sereneflow.in/og-image.png",
+        "width": 1200,
+        "height": 630
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "sereneflow27@gmail.com",
+        "contactType": "customer support"
+      }
+    }
+    </script>
+
+    <!-- ============================================================
+         STRUCTURED DATA 3 — WebApplication
+         Rich result for the app itself.
          ============================================================ -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "Serene Flow",
+      "alternateName": ["Serene Flow app", "sereneflow.in"],
       "url": "https://sereneflow.in",
       "description": "Serene Flow is a free mindfulness app for mood tracking, guided breathing, ambient calming sounds, private journaling, and community support.",
       "applicationCategory": "HealthApplication",
       "operatingSystem": "Android, Web",
+      "inLanguage": "en",
       "offers": {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Organization",
+        "@id": "https://sereneflow.in/#organization"
       },
       "featureList": [
         "Mood tracking and history",
@@ -71,18 +135,13 @@
         "Private journaling",
         "Anonymous community sharing (Spaces)",
         "Mind drops — daily affirmations"
-      ],
-      "author": {
-        "@type": "Organization",
-        "name": "Serene Flow",
-        "url": "https://sereneflow.in",
-        "email": "sereneflow27@gmail.com"
-      }
+      ]
     }
     </script>
 
     <!-- ============================================================
-         STRUCTURED DATA — FAQPage (AEO — answer engine visibility)
+         STRUCTURED DATA 4 — FAQPage (AEO)
+         Six Q&As covering the most searched questions about the app.
          ============================================================ -->
     <script type="application/ld+json">
     {
@@ -94,7 +153,15 @@
           "name": "What is Serene Flow?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Serene Flow is a free mindfulness and mental wellness app that lets you track your mood, do guided breathing exercises, listen to ambient calming sounds, write in a private journal, and share anonymously in a supportive community space."
+            "text": "Serene Flow is a free mindfulness and mental wellness app available at sereneflow.in. It lets you track your mood, do guided breathing exercises, listen to ambient calming sounds, write in a private journal, and share anonymously in a supportive community space called Spaces."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the official Serene Flow website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The official Serene Flow website is https://sereneflow.in. The app is also available as an Android app. Contact and support: sereneflow27@gmail.com."
           }
         },
         {
@@ -118,7 +185,7 @@
           "name": "What breathing exercises does Serene Flow offer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Serene Flow includes four guided breathing modes: Quick Calm (4-4 pattern), Focus &amp; Balance (box breathing 4-4-4), Sleep &amp; Unwind (4-7-8 pattern), and Ground &amp; Release (3-6 pattern for anxiety)."
+            "text": "Serene Flow includes four guided breathing modes: Quick Calm (4-4 pattern), Focus and Balance (box breathing 4-4-4), Sleep and Unwind (4-7-8 pattern), and Ground and Release (3-6 pattern for anxiety)."
           }
         },
         {
@@ -126,15 +193,7 @@
           "name": "What platforms is Serene Flow available on?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Serene Flow is available as an Android app and as a web app at https://sereneflow.in. iOS support is planned."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I post anonymously in Serene Flow Spaces?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. When sharing in Spaces, you can choose to post anonymously. Your name and identity will not be visible to other users."
+            "text": "Serene Flow is available as a web app at https://sereneflow.in and as an Android app. iOS support is planned."
           }
         }
       ]
@@ -142,7 +201,7 @@
     </script>
 
     <!-- ============================================================
-         STRUCTURED DATA — BreadcrumbList (single-page app)
+         STRUCTURED DATA 5 — BreadcrumbList
          ============================================================ -->
     <script type="application/ld+json">
     {
@@ -166,7 +225,7 @@
       #root { display: flex; height: 100%; flex: 1; }
     </style>
 
-    <!-- Noscript fallback with meaningful content for crawlers -->
+    <!-- Noscript fallback — rendered for crawlers that don't execute JS -->
     <noscript>
       <style>
         .noscript-content { font-family: sans-serif; max-width: 600px; margin: 60px auto; padding: 0 20px; color: #1a1a2e; }
@@ -177,6 +236,7 @@
       </style>
       <div class="noscript-content">
         <h1>Serene Flow — Mindfulness &amp; Mood Tracking App</h1>
+        <p><strong>Official website:</strong> <a href="https://sereneflow.in">https://sereneflow.in</a></p>
         <p>Serene Flow is a free mindfulness app for mood tracking, guided breathing, ambient calming sounds, private journaling, and anonymous community support.</p>
         <h2>Features</h2>
         <ul>
@@ -193,6 +253,7 @@
         <ul>
           <li><a href="https://sereneflow.in/#/terms">Terms &amp; Conditions</a></li>
           <li><a href="https://sereneflow.in/#/privacy">Privacy Policy</a></li>
+          <li><a href="https://sereneflow.in/#/cookies">Cookie &amp; Storage Policy</a></li>
         </ul>
         <h2>Contact</h2>
         <p>Email: <a href="mailto:sereneflow27@gmail.com">sereneflow27@gmail.com</a></p>
