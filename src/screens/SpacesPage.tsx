@@ -293,7 +293,13 @@ export const SpacesPage: React.FC<{ user: SFUser; onBack: () => void }> = ({ use
           </View>
         )}
 
-        {!!actionErr && <Text style={styles.errBanner}>{actionErr}</Text>}
+        {!!actionErr && (
+          <Text
+            style={styles.errBanner}
+            accessibilityLiveRegion="polite"
+            accessibilityRole="alert"
+          >{actionErr}</Text>
+        )}
 
         {loading ? (
           <View style={{ padding: 30, alignItems: "center" }}>
@@ -301,7 +307,11 @@ export const SpacesPage: React.FC<{ user: SFUser; onBack: () => void }> = ({ use
           </View>
         ) : loadErr ? (
           <View style={{ padding: 20, alignItems: "center" }}>
-            <Text style={styles.errBanner}>{loadErr}</Text>
+            <Text
+              style={styles.errBanner}
+              accessibilityLiveRegion="polite"
+              accessibilityRole="alert"
+            >{loadErr}</Text>
             <SmButton title="Retry" onPress={loadPosts} style={{ marginTop: 10 }} />
           </View>
         ) : (

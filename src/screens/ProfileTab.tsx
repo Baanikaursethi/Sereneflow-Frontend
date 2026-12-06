@@ -179,7 +179,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
       {user.email === CEO_EMAIL && (
         <View style={styles.section}>
           <Text style={styles.label}>Admin</Text>
-          <TouchableOpacity style={styles.adminBtn} onPress={onOpenAdmin}>
+          <TouchableOpacity style={styles.adminBtn} onPress={onOpenAdmin} accessibilityRole="button">
             <Text style={styles.adminBtnText}>👑 Open Admin Dashboard</Text>
           </TouchableOpacity>
         </View>
@@ -195,21 +195,21 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
       </View>
 
       <View style={styles.section}>
-        <TouchableOpacity style={styles.logoutBtn} onPress={onLogout}>
+        <TouchableOpacity style={styles.logoutBtn} onPress={onLogout} accessibilityRole="button" accessibilityLabel="Sign out">
           <Text style={styles.logoutText}>Sign Out</Text>
         </TouchableOpacity>
       </View>
 
       <View style={styles.section}>
         {!delConf ? (
-          <TouchableOpacity style={styles.delBtn} onPress={() => setDelConf(true)}>
+          <TouchableOpacity style={styles.delBtn} onPress={() => setDelConf(true)} accessibilityRole="button" accessibilityLabel="Delete account">
             <Text style={styles.delBtnText}>Delete Account</Text>
           </TouchableOpacity>
         ) : (
           <View style={styles.delConfirm}>
             <Text style={styles.delConfirmText}>This will permanently delete all your data. Are you sure?</Text>
             <View style={{ flexDirection: "row", gap: 10, marginTop: 10, alignItems: "center" }}>
-              <TouchableOpacity style={styles.delBtn} onPress={confirmDelete} disabled={deleting}>
+              <TouchableOpacity style={styles.delBtn} onPress={confirmDelete} disabled={deleting} accessibilityRole="button" accessibilityLabel="Confirm account deletion" accessibilityState={{ disabled: deleting }}>
                 {deleting ? (
                   <ActivityIndicator color="rgba(255,150,150,0.7)" />
                 ) : (
